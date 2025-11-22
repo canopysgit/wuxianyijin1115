@@ -14,6 +14,11 @@ export interface CalculationResult {
 export async function checkCityDuplicates(cities: CityData[]): Promise<string[]> {
   const duplicates: string[] = []
 
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.checkCityDuplicates(cities)
+  }
+
   for (const city of cities) {
     const { data, error } = await supabase
       .from('cities')
@@ -37,6 +42,11 @@ export async function checkCityDuplicates(cities: CityData[]): Promise<string[]>
 export async function checkSalaryDuplicates(salaries: SalaryData[]): Promise<string[]> {
   const duplicates: string[] = []
 
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.checkSalaryDuplicates(salaries)
+  }
+
   for (const salary of salaries) {
     const { data, error } = await supabase
       .from('salaries')
@@ -57,6 +67,11 @@ export async function checkSalaryDuplicates(salaries: SalaryData[]): Promise<str
 
 // 批量插入城市数据
 export async function insertCities(cities: CityData[]): Promise<void> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.insertCities(cities)
+  }
+
   const { error } = await supabase
     .from('cities')
     .insert(cities)
@@ -68,6 +83,11 @@ export async function insertCities(cities: CityData[]): Promise<void> {
 
 // 批量插入工资数据
 export async function insertSalaries(salaries: SalaryData[]): Promise<void> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.insertSalaries(salaries)
+  }
+
   const { error } = await supabase
     .from('salaries')
     .insert(salaries)
@@ -79,6 +99,11 @@ export async function insertSalaries(salaries: SalaryData[]): Promise<void> {
 
 // 获取所有工资数据并按员工分组计算平均工资
 export async function getAverageSalaries(): Promise<{ employee_name: string; avg_salary: number }[]> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.getAverageSalaries()
+  }
+
   const { data: salaries, error } = await supabase
     .from('salaries')
     .select('employee_name, salary_amount')
@@ -111,6 +136,11 @@ export async function getAverageSalaries(): Promise<{ employee_name: string; avg
 
 // 获取佛山社保标准
 export async function getFoshanStandards(): Promise<{ base_min: number; base_max: number; rate: number }> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.getFoshanStandards()
+  }
+
   const { data, error } = await supabase
     .from('cities')
     .select('base_min, base_max, rate')
@@ -183,6 +213,11 @@ export async function calculateInsurance(): Promise<CalculationResult[]> {
 
 // 清空results表
 export async function clearResults(): Promise<void> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.clearResults()
+  }
+
   const { error } = await supabase
     .from('results')
     .delete()
@@ -195,6 +230,11 @@ export async function clearResults(): Promise<void> {
 
 // 插入计算结果
 export async function insertResults(results: CalculationResult[]): Promise<void> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.insertResults(results)
+  }
+
   const { error } = await supabase
     .from('results')
     .insert(results)
@@ -206,6 +246,11 @@ export async function insertResults(results: CalculationResult[]): Promise<void>
 
 // 获取所有计算结果
 export async function getAllResults(): Promise<CalculationResult[]> {
+  // 如果没有配置Supabase，使用模拟数据
+  if (!isSupabaseConfigured || !supabase) {
+    return mockDatabase.getAllResults()
+  }
+
   const { data, error } = await supabase
     .from('results')
     .select('employee_name, avg_salary, contribution_base, company_fee')

@@ -34,8 +34,9 @@ export function parseCitiesExcel(file: File): Promise<CityData[]> {
         console.log('原始数据类型:', typeof jsonData)
         console.log('原始数据长度:', jsonData.length)
         if (jsonData.length > 0) {
-          console.log('第一行数据的所有键:', Object.keys(jsonData[0]))
-          console.log('第一行数据:', jsonData[0])
+          const firstRow = jsonData[0] as Record<string, unknown>
+          console.log('第一行数据的所有键:', Object.keys(firstRow))
+          console.log('第一行数据:', firstRow)
         }
 
         // 处理键名中的空格和可能的大小写问题
@@ -119,6 +120,12 @@ export function parseSalariesExcel(file: File): Promise<SalaryData[]> {
         const jsonData = xlsx.utils.sheet_to_json(worksheet)
 
         console.log('解析工资数据原始数据:', jsonData)
+        console.log('原始数据长度:', jsonData.length)
+        if (jsonData.length > 0) {
+          const firstRow = jsonData[0] as Record<string, unknown>
+          console.log('第一行数据的所有键:', Object.keys(firstRow))
+          console.log('第一行数据:', firstRow)
+        }
 
         // 处理键名中的空格和可能的大小写问题
         const normalizeKey = (key: string) => key.trim().toLowerCase()

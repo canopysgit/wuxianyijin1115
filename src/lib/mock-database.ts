@@ -93,6 +93,31 @@ export const mockDatabase = {
     return [...mockResults]
   },
 
+  // 获取平均工资 - 新增函数
+  async getAverageSalaries(): Promise<{ employee_name: string; avg_salary: number }[]> {
+    // 按员工姓名分组并计算平均工资
+    const salaryMap = new Map<string, number[]>()
+
+    mockSalaries.forEach(salary => {
+      if (!salaryMap.has(salary.employee_name)) {
+        salaryMap.set(salary.employee_name, [])
+      }
+      salaryMap.get(salary.employee_name)!.push(salary.salary_amount)
+    })
+
+    const avgSalaries = Array.from(salaryMap.entries()).map(([name, amounts]) => ({
+      employee_name: name,
+      avg_salary: amounts.reduce((sum, amount) => sum + amount, 0) / amounts.length
+    }))
+
+    return avgSalaries
+  },
+
+  // 获取所有结果 - 新增函数（别名）
+  async getAllResults(): Promise<CalculationResult[]> {
+    return [...mockResults]
+  },
+
   // 获取模拟数据统计
   getStats() {
     return {
